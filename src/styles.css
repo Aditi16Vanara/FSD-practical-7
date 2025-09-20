@@ -1,0 +1,114 @@
+:root{
+  --bg: #ffffff;
+  --sidebar-bg: #e6ddfb; /* pale purple */
+  --accent: #d96b6b;    /* reddish hamburger */
+  --panel-ink: #2a2433; 
+}
+
+/* reset */
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter, system-ui, Arial, sans-serif;background:var(--bg)}
+
+.wrapper{display:flex;height:100vh;}
+
+/* SIDEBAR */
+.sidebar{
+  width: 220px;
+  background: linear-gradient(180deg,var(--sidebar-bg), #efe6ff);
+  transition: transform .28s ease, width .28s ease, opacity .2s;
+  display:flex;
+  flex-direction:column;
+  padding-top:18px;
+  z-index:20;
+}
+
+/* when closed -> hide completely and disable pointer events */
+.sidebar.closed{
+  transform: translateX(-260px);
+  width: 0;
+  padding: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* top hamburger inside the sidebar (visible when open) */
+.hamburger-top{ width:100%; padding-left:16px; margin-bottom:18px; }
+.hamburger{
+  background:var(--accent);
+  border:none;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.ham-line{
+  display:block;
+  width:18px;
+  height:2px;
+  background:#fff;
+  margin:3px 0;
+  border-radius:2px;
+}
+
+/* nav */
+.nav{ display:flex; flex-direction:column; gap:14px; padding:10px 18px; width:100%;}
+.nav-item{
+  background: rgba(255,255,255,0.55);
+  border: none;
+  padding:10px 12px;
+  border-radius:8px;
+  text-align:left;
+  cursor:pointer;
+  color: var(--panel-ink);
+  font-weight:600;
+}
+
+/* MAIN content area */
+.main{ flex:1; display:flex; align-items:flex-start; justify-content:center; position:relative; padding:40px; }
+
+/* floating hamburger that appears when sidebar closed */
+.hamburger-floating{
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  background:var(--accent);
+  border:none;
+  padding:10px;
+  border-radius:8px;
+  cursor:pointer;
+  z-index:999;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+.hamburger-floating .ham-line{
+  background:#fff;
+  width:16px;
+  height:2px;
+  margin:3px 0;
+  border-radius:2px;
+}
+
+/* center content card */
+.content-card{
+  width:70%;
+  max-width:900px;
+  background:#fff;
+  padding:36px 46px;
+  text-align:center;
+  border-radius:8px;
+  box-shadow: 0 18px 40px rgba(12,12,12,0.06);
+}
+.content-card h1{ font-size:40px; margin:0 0 12px 0; }
+.lead{ color:#6b7280; margin-top:8px; }
+
+/* Responsive: on small screens, sidebar overlays */
+@media (max-width: 900px){
+  .sidebar{ position: fixed; left:0; top:0; bottom:0; height:100%; transform: translateX(-260px); }
+  .sidebar.open{ transform: translateX(0); box-shadow: 0 30px 70px rgba(0,0,0,0.4); pointer-events:auto; }
+  .sidebar.closed{ transform: translateX(-260px); pointer-events:none; }
+  .main{ padding:20px; }
+}
